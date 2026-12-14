@@ -1,2 +1,2 @@
-rootProject.name = 'payments'
+rootProject.name = 'payments-platform'
 include 'ledger-api'
