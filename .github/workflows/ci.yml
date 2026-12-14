@@ -44,8 +44,6 @@ jobs:
         with:
           context: .
           push: true
-          build-args: |
-            SERVICE_MODULE=ledger-api
           tags: |
             ${{ env.IMAGE_NAME }}:sha-${{ github.sha }}
             ${{ env.IMAGE_NAME }}:latest
