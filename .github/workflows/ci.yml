@@ -8,7 +8,7 @@ on:
       - 'fix/**'
 
 env:
-  IMAGE_NAME: ${{ secrets.DOCKERHUB_USERNAME }}/clearflow-ledger-api
+  IMAGE_NAME: ${{ secrets.DOCKERHUB_USERNAME }}/payments-platform-ledger-api
 
 jobs:
   build-and-push:
@@ -44,7 +44,10 @@ jobs:
         with:
           context: .
           push: true
+          build-args: |
+            SERVICE_MODULE=ledger-api
           tags: |
             ${{ env.IMAGE_NAME }}:sha-${{ github.sha }}
+            ${{ env.IMAGE_NAME }}:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max
